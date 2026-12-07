@@ -336,6 +336,24 @@ const safeHtml = DOMPurify.sanitize(parsed)
 document.getElementById('content').innerHTML = safeHtml
 ```
 
+### sanitizeHtml
+
+`renderMarkdown` keeps raw HTML as written. Sanitize before inserting untrusted content into a page, **after** `tex2svg`:
+
+```ts
+import { renderMarkdown, tex2svg } from '@agile/mathcrowd-marked-lib'
+import { sanitizeHtml } from '@agile/mathcrowd-marked-lib/sanitize'
+
+const html = sanitizeHtml(tex2svg(renderMarkdown(source).parsed))
+```
+
+- Pure JavaScript, no DOM needed: server and browser produce the same output.
+- Keeps formulas, code highlighting, all extension blocks, `video` / `audio` and `https` iframes.
+- Removes event handlers, scripts, `style` elements, forms, `srcdoc`, same-origin iframes and non-allowlisted link schemes.
+- Requires Node.js 20.19 or later on the server.
+
+Independent of this, Markdown links, image `alt` / `title` and TeX `\href` only accept `http`, `https`, `mailto`, `tel`, `ftp` and relative URLs, and are escaped.
+
 ## 🔌 Editor Integrations
 
 Enhance your editing experience with official integrations:
