@@ -241,15 +241,35 @@ print("Hello, World!")
 
 ### 解答或证明\*
 
-点击三角可以展开或者隐藏证明内容.
+点击标题栏可以展开或者隐藏证明内容，支持可选自定义标题。
 
 ~~~[solution]
 详解.
 ~~~
 
-~~~[proof]
+~~~[proof,判别式法]
 证明的具体内容.
 ~~~
+
+---
+
+### 互动组件嵌入（Artifact Widget）\*
+
+支持单行或闭合块级语法，默认比例 `1 / 1`，`title` 同时作为 `iframe[title]` 和下方图注：
+
+```markdown
+:::artifact{token="7de621483d057a5837a4d5b1" title="正弦波演示"}
+```
+
+```markdown
+:::artifact{token="abc123_DEF-456" title="函数图像对照" aspect="16 / 10"}
+:::
+```
+
+- `height` 支持 `120–1200` 之间的整数像素值（优先级高于 `aspect`）。
+- 服务端可通过 `renderMarkdown(md, { embedUrlBuilder })` 定制嵌入地址（默认 `/a/<token>/embed`）。
+
+---
 
 ### 数学公式\*
 

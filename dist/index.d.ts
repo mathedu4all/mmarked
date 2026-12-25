@@ -46,6 +46,15 @@ declare const renderMarkdown: (text: string, options?: {
     time: number;
 };
 
+interface MmarkedSkill {
+    name: string;
+    description: string;
+    /** SKILL.md 正文（不含 frontmatter） */
+    content: string;
+    version: string;
+}
+declare const mmarkedSkill: MmarkedSkill;
+
 interface Tex2SvgOptions {
     /** Add <title> element with TeX source inside each SVG for SEO */
     title?: boolean;
@@ -117,5 +126,5 @@ declare function validateLicense(): Promise<LicenseValidationResult>;
  */
 declare function isLicensed(): boolean;
 
-export { configureLicense, getLicenseConfig, isLicensed, renderMarkdown, renderMarkdownCompact, tex2svg, validateLicense };
-export type { ArtifactEmbedUrlBuilder, LicenseConfig, LicenseValidationResult, Locale, UsageStats };
+export { configureLicense, getLicenseConfig, isLicensed, mmarkedSkill, renderMarkdown, renderMarkdownCompact, tex2svg, validateLicense };
+export type { ArtifactEmbedUrlBuilder, LicenseConfig, LicenseValidationResult, Locale, MmarkedSkill, UsageStats };

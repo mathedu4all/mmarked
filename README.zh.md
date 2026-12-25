@@ -239,15 +239,19 @@ configureLicense({
 
 ### 核心函数
 
-#### `renderMarkdown(markdown: string, options?: { locale?: Locale })`
+#### `renderMarkdown(markdown: string, options?: { locale?: Locale; footnoteOffset?: number; embedUrlBuilder?: ArtifactEmbedUrlBuilder })`
 
-将 Markdown 渲染为 HTML，支持所有功能。
+将 Markdown 渲染为 HTML，支持所有功能（包括 `:::artifact{token title height aspect}` 互动组件嵌入）。
 
 **许可证：** Node.js 商业使用需要有效许可证。浏览器免费使用。
 
 **参数：**
 - `markdown`：Markdown 源字符串
 - `options.locale`：`'zh'`（默认）或 `'en'` —— 控制定理类块、证明/解答块、脚注标题的内置标签语言
+- `options.footnoteOffset`：脚注编号偏移量（多段拼接文档时使用）
+- `options.embedUrlBuilder`：自定义 `:::artifact{token="..."}` 嵌入地址生成器（默认 `/a/<token>/embed`；若后续接入 `@agile/mathcrowd-marked-lib/sanitize`，请返回 `https://` 绝对地址）
+
+**AI Skill 导出：** `mmarkedSkill`（`{ name, description, content, version }`），与 `skills/mmarked/SKILL.md` 同步并由单测校验，可直接注入 Agent 上下文。
 
 **返回值：**
 ```typescript

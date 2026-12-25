@@ -1,3 +1,10 @@
+## [3.2.4](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.2.3...v3.2.4) (2026-12-25)
+
+
+### Features
+
+* **skill:** export mmarkedSkill single source of truth, update docs, allow iframe[title] in sanitize ([#26](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/issues/26)) ([bd76699](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/commits/bd76699ffeb9504423f8d7acad0f4a5b31fe9b58))
+
 ## [3.2.3](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.2.2...v3.2.3) (2026-12-25)
 
 
