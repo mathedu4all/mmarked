@@ -1,3 +1,15 @@
+## [3.2.3](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.2.2...v3.2.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **parser:** relax theorem/solution/alert block syntax tolerances ([#25](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/issues/25)) ([ea5098c](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/commits/ea5098c058da07e8ec4cf9037337aa9c3e9d6aa1))
+
+
+### Features
+
+* **widget:** add :::artifact{token=...} embed widget syntax ([#24](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/issues/24)) ([477b1d8](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/commits/477b1d8d01812c15c525834629c09e8e6002d7df))
+
 ## [3.2.2](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.2.1...v3.2.2) (2026-12-07)
 
 ## [3.2.1](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.2.0...v3.2.1) (2026-12-07)

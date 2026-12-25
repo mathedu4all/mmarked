@@ -14,6 +14,18 @@ declare const renderMarkdownCompact: (text: string) => {
 };
 
 /**
+ * Artifact 互动组件嵌入 Widget 语法（#24）
+ *
+ * 支持单行或闭合块级语法（不带版本号，默认自动跟随组件最新版）：
+ *   :::artifact{token="7de621483d057a5837a4d5b1" title="正弦波演示"}
+ *   或
+ *   :::artifact{token="7de621483d057a5837a4d5b1" height="420"}
+ *   :::
+ */
+
+type ArtifactEmbedUrlBuilder = (token: string) => string;
+
+/**
  * Locale support for built-in type names (theorem, proof, etc.)
  */
 type Locale = 'zh' | 'en';
@@ -27,6 +39,7 @@ type Locale = 'zh' | 'en';
 declare const renderMarkdown: (text: string, options?: {
     locale?: Locale;
     footnoteOffset?: number;
+    embedUrlBuilder?: ArtifactEmbedUrlBuilder;
 }) => {
     parsed: string;
     lexed: Tokens.Generic[];
@@ -105,4 +118,4 @@ declare function validateLicense(): Promise<LicenseValidationResult>;
 declare function isLicensed(): boolean;
 
 export { configureLicense, getLicenseConfig, isLicensed, renderMarkdown, renderMarkdownCompact, tex2svg, validateLicense };
-export type { LicenseConfig, LicenseValidationResult, Locale, UsageStats };
+export type { ArtifactEmbedUrlBuilder, LicenseConfig, LicenseValidationResult, Locale, UsageStats };
