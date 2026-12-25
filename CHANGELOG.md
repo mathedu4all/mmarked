@@ -1,3 +1,10 @@
+## [3.2.5](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.2.4...v3.2.5) (2026-12-25)
+
+
+### Bug Fixes
+
+* **parser:** tolerate mismatched fence lengths and protect display math in inline contexts ([995c8ee](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/commits/995c8eecec5e7a8d16232183ff017097f3cd0a63))
+
 ## [3.2.4](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.2.3...v3.2.4) (2026-12-25)
 
 
