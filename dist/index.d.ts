@@ -46,6 +46,30 @@ declare const renderMarkdown: (text: string, options?: {
     time: number;
 };
 
+/**
+ * 静态 mmarked 语法与引用完整性校验器（mathcrowd-marked-lib#27）。
+ *
+ * 纯静态扫描、零副作用（不触发许可证用量统计或未授权告警），
+ * 正确跳过标准代码块与行内代码片段，输出精确 1-based 行号。
+ */
+type MmarkedLintSeverity = 'error' | 'warning';
+type MmarkedLintCode = 'UNCLOSED_FENCE' | 'UNCLOSED_MATH_BLOCK' | 'UNPARSED_THEOREM' | 'UNPARSED_SOLUTION' | 'UNPARSED_ALERT' | 'SWALLOWED_CODE_BLOCK' | 'INVALID_ALERT_TYPE' | 'THEOREM_MISSING_ID_SLOT' | 'BARE_ALERT_TEXT' | 'DANGLING_ARTIFACT' | 'BROKEN_CROSS_REF' | 'BROKEN_FOOTNOTE_REF' | 'MULTILINE_TOOLTIP';
+interface MmarkedLintDiagnostic {
+    code: MmarkedLintCode;
+    severity: MmarkedLintSeverity;
+    line: number;
+    message: string;
+}
+interface LintMmarkedOptions {
+    /** 可选：已知合法的 :::artifact token 集合；提供时会校验 token 是否存在 */
+    knownArtifactTokens?: Iterable<string>;
+    /** 可选：已渲染 HTML，补充检测渲染产物中残留的未解析围栏或被吞并代码块 */
+    parsedHtml?: string;
+    /** 可选：按规则 code 跳过指定检查 */
+    disabledRules?: readonly MmarkedLintCode[];
+}
+declare function lintMmarked(markdown: string, options?: LintMmarkedOptions): MmarkedLintDiagnostic[];
+
 interface MmarkedSkill {
     name: string;
     description: string;
@@ -126,5 +150,5 @@ declare function validateLicense(): Promise<LicenseValidationResult>;
  */
 declare function isLicensed(): boolean;
 
-export { configureLicense, getLicenseConfig, isLicensed, mmarkedSkill, renderMarkdown, renderMarkdownCompact, tex2svg, validateLicense };
-export type { ArtifactEmbedUrlBuilder, LicenseConfig, LicenseValidationResult, Locale, MmarkedSkill, UsageStats };
+export { configureLicense, getLicenseConfig, isLicensed, lintMmarked, mmarkedSkill, renderMarkdown, renderMarkdownCompact, tex2svg, validateLicense };
+export type { ArtifactEmbedUrlBuilder, LicenseConfig, LicenseValidationResult, LintMmarkedOptions, Locale, MmarkedLintCode, MmarkedLintDiagnostic, MmarkedLintSeverity, MmarkedSkill, UsageStats };

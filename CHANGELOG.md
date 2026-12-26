@@ -1,3 +1,10 @@
+# [3.3.0](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.2.5...v3.3.0) (2026-12-26)
+
+
+### Features
+
+* **lint:** export lintMmarked static syntax & reference linter ([#27](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/issues/27)) ([165969d](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/commits/165969d3527b7d794ce1a0a7af29c35a22fd9e57))
+
 ## [3.2.5](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.2.4...v3.2.5) (2026-12-25)
 
 
