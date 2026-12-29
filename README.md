@@ -116,11 +116,11 @@ const result = renderMarkdown('# Hello')
 ```
 
 **Requirements:**
-- **Node.js 18+** for remote license validation (uses fetch API)
+- **Node.js 18+** for remote license validation (`fetch` API); **Node.js 20.19+** for `sanitizeHtml` on the server
 
 **Get Your License:**
 - 📧 Email: **charles@mathcrowd.cn**
-- 🌐 Visit: [lab.mathcrowd.cn](https://lab.mathcrowd.cn)
+- 🌐 Visit: [lab.mathcrowd.cn](https://lab.mathcrowd.cn/en)
 
 ### Browser Usage
 
@@ -168,7 +168,7 @@ This lemma supports the proof of [~fermat].
 \`\`\`
 ```
 
-**Supported block types:** `theorem`, `lemma`, `corollary`, `axiom`, `definition`, `example`
+**Supported block types:** `theorem`, `proposition`, `lemma`, `corollary`, `axiom`, `definition`, `example`
 
 **Custom blocks:** Use any keyword for custom theorem-like blocks with independent numbering.
 
@@ -263,6 +263,7 @@ Renders Markdown to HTML with full feature support.
 | Keyword | `zh` (default) | `en` |
 |---------|---------------|------|
 | `theorem` | 定理 | Theorem |
+| `proposition` | 命题 | Proposition |
 | `lemma` | 引理 | Lemma |
 | `corollary` | 推论 | Corollary |
 | `axiom` | 公理 | Axiom |
@@ -320,39 +321,23 @@ const withA11y = tex2svg(html, { title: true, aria: true })
 // SVG output: <svg aria-label="$E=mc^2$" ...><title>$E=mc^2$</title>...</svg>
 ```
 
-### ⚠️ Security Warning
+### ⚠️ Security & `sanitizeHtml`
 
-**Always sanitize HTML output** using [DOMPurify](https://github.com/cure53/DOMPurify) before inserting into the DOM:
-
-```typescript
-import DOMPurify from 'dompurify'
-import { renderMarkdown } from '@mathcrowd/mmarked'
-
-// Safe rendering of user input
-const userMarkdown = getUserInput()
-const { parsed } = renderMarkdown(userMarkdown)
-const safeHtml = DOMPurify.sanitize(parsed)
-
-document.getElementById('content').innerHTML = safeHtml
-```
-
-### sanitizeHtml
-
-`renderMarkdown` keeps raw HTML as written. Sanitize before inserting untrusted content into a page, **after** `tex2svg`:
+`renderMarkdown` keeps raw HTML as written. Always sanitize untrusted content before inserting it into a page — **after** `tex2svg` — using the built-in `sanitizeHtml` helper (or [DOMPurify](https://github.com/cure53/DOMPurify)):
 
 ```ts
-import { renderMarkdown, tex2svg } from '@agile/mathcrowd-marked-lib'
-import { sanitizeHtml } from '@agile/mathcrowd-marked-lib/sanitize'
+import { renderMarkdown, tex2svg } from '@mathcrowd/mmarked'
+import { sanitizeHtml } from '@mathcrowd/mmarked/sanitize'
 
 const html = sanitizeHtml(tex2svg(renderMarkdown(source).parsed))
 ```
 
 - Pure JavaScript, no DOM needed: server and browser produce the same output.
-- Keeps formulas, code highlighting, all extension blocks, `video` / `audio` and `https` iframes.
-- Removes event handlers, scripts, `style` elements, forms, `srcdoc`, same-origin iframes and non-allowlisted link schemes.
+- Keeps formulas, code highlighting, all extension blocks, `video` / `audio`, and `https` iframes.
+- Removes event handlers, scripts, `style` elements, forms, `srcdoc`, same-origin iframes, and non-allowlisted link schemes.
 - Requires Node.js 20.19 or later on the server.
 
-Independent of this, Markdown links, image `alt` / `title` and TeX `\href` only accept `http`, `https`, `mailto`, `tel`, `ftp` and relative URLs, and are escaped.
+Independent of this, Markdown links, image `alt` / `title`, and TeX `\href` only accept `http`, `https`, `mailto`, `tel`, `ftp`, and relative URLs, and are escaped.
 
 ## 🔌 Editor Integrations
 
@@ -363,8 +348,8 @@ Enhance your editing experience with official integrations:
 
 ## 📖 Documentation & Resources
 
-- 🏠 **[Product Homepage](https://lab.mathcrowd.cn/products/mmarked)** - Official product page
-- 📘 **[Complete Documentation](https://lab.mathcrowd.cn/docs/mmarked)** - Full syntax guide (Chinese)
+- 🏠 **[Product Homepage](https://lab.mathcrowd.cn/en/products/mmarked)** - Official product page
+- 📘 **[Complete Documentation](https://lab.mathcrowd.cn/en/docs/mmarked)** - Full syntax guide
 - 🎮 **[Interactive Demo](https://mathedu4all.github.io/mmarked/)** - Try it live with quick reference built-in
 
 ## 🏗️ Built With
@@ -373,12 +358,13 @@ Enhance your editing experience with official integrations:
 - **[MathJax](https://www.mathjax.org/)** - Beautiful math rendering
 - **[highlight.js](https://highlightjs.org/)** - Syntax highlighting
 
-## 🏢 About Mathcrowd
+## 🏢 About MathCrowd Labs
 
-**Mathcrowd** is revolutionizing mathematics education in China through innovative technology. Founded by experienced developers and math educators, we're building tools and communities that make math learning more accessible and engaging.
+We are MathCrowd Labs, the R&D engine behind the next generation of STEM education. Born from a rare fusion of 7 years in frontline mathematics teaching and 10 years in full-stack engineering, we bridge the gap between pedagogy and technology. We believe in Content as Code—treating educational content with the rigor of software engineering to build the infrastructure for "Aha!" moments.
 
-- 🌐 **Mathcrowd Labs:** [lab.mathcrowd.cn](https://lab.mathcrowd.cn)
-- 💬 **Join Discord:** [discord.gg/6VMUVA5Yq2](https://discord.gg/6VMUVA5Yq2)
+🌐 MathCrowd Labs: [lab.mathcrowd.cn](https://lab.mathcrowd.cn/en)<br>
+💬 Join Discord: [discord.gg/6VMUVA5Yq2](https://discord.gg/6VMUVA5Yq2)<br>
+💬 Join QQ Group (China): [319701002](https://qm.qq.com/cgi-bin/qm/qr?k=zOlj3Tn_I1UcDKA5pZbggtDwDlPTisdz&jump_from=webapi&authKey=6EkZUoya1n9wd9+tVsRLJg2J7imdab2LFEiyfMcU4YOPtwzvLRABn3ADpskSGcnH)
 
 ## 📄 License
 
@@ -388,12 +374,12 @@ For commercial licensing, contact: **charles@mathcrowd.cn**
 
 ## 💬 Support
 
-- 💡 **Feature Requests:** [GitHub Discussions](https://github.com/mathedu4all/mmarked/discussions)
+- 🐛 **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/mathedu4all/mmarked/issues)
 
 ---
 
 <div align="center">
 
-Made with ❤️ by the [Mathcrowd](https://mathcrowd.cn) team
+Made with ❤️ by [MathCrowd Labs](https://lab.mathcrowd.cn/en)
 
 </div>

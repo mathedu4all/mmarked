@@ -116,11 +116,11 @@ const result = renderMarkdown('# Hello')
 ```
 
 **系统要求：**
-- **Node.js 18+** 用于远程许可证验证（使用 fetch API）
+- **Node.js 18+** 用于远程许可证验证（使用 `fetch` API）；服务端使用 `sanitizeHtml` 需 **Node.js 20.19+**
 
 **获取许可证：**
 - 📧 邮箱：**charles@mathcrowd.cn**
-- 🌐 访问：[lab.mathcrowd.cn](https://lab.mathcrowd.cn)
+- 🌐 访问：[lab.mathcrowd.cn](https://lab.mathcrowd.cn/zh)
 
 ### 浏览器端使用
 
@@ -249,7 +249,7 @@ configureLicense({
 - `markdown`：Markdown 源字符串
 - `options.locale`：`'zh'`（默认）或 `'en'` —— 控制定理类块、证明/解答块、脚注标题的内置标签语言
 - `options.footnoteOffset`：脚注编号偏移量（多段拼接文档时使用）
-- `options.embedUrlBuilder`：自定义 `:::artifact{token="..."}` 嵌入地址生成器（默认 `/a/<token>/embed`；若后续接入 `@agile/mathcrowd-marked-lib/sanitize`，请返回 `https://` 绝对地址）
+- `options.embedUrlBuilder`：自定义 `:::artifact{token="..."}` 嵌入地址生成器（默认 `/a/<token>/embed`；若后续接入 `@mathcrowd/mmarked/sanitize`，请返回 `https://` 绝对地址）
 
 **AI Skill 导出：** `mmarkedSkill`（`{ name, description, content, version }`），与 `skills/mmarked/SKILL.md` 同步并由单测校验，可直接注入 Agent 上下文。
 
@@ -324,21 +324,23 @@ const withA11y = tex2svg(html, { title: true, aria: true })
 // SVG 输出：<svg aria-label="$E=mc^2$" ...><title>$E=mc^2$</title>...</svg>
 ```
 
-### ⚠️ 安全警告
+### ⚠️ 安全与 `sanitizeHtml`
 
-**始终使用 [DOMPurify](https://github.com/cure53/DOMPurify) 清理 HTML 输出**，然后再插入到 DOM 中：
+`renderMarkdown` 会原样保留原始 HTML。将不可信内容插入页面前，请务必在 `tex2svg` **之后** 使用内置的 `sanitizeHtml`（或 [DOMPurify](https://github.com/cure53/DOMPurify)）进行清理：
 
-```typescript
-import DOMPurify from 'dompurify'
-import { renderMarkdown } from '@mathcrowd/mmarked'
+```ts
+import { renderMarkdown, tex2svg } from '@mathcrowd/mmarked'
+import { sanitizeHtml } from '@mathcrowd/mmarked/sanitize'
 
-// 安全渲染用户输入
-const userMarkdown = getUserInput()
-const { parsed } = renderMarkdown(userMarkdown)
-const safeHtml = DOMPurify.sanitize(parsed)
-
-document.getElementById('content').innerHTML = safeHtml
+const html = sanitizeHtml(tex2svg(renderMarkdown(source).parsed))
 ```
+
+- 纯 JavaScript 实现，无需 DOM：服务端与浏览器输出一致。
+- 保留数学公式、代码高亮、全部扩展块、`video` / `audio` 以及 `https` iframe。
+- 移除事件处理器、脚本、`style` 标签、表单、`srcdoc`、同源 iframe 及非白名单协议链接。
+- 服务端运行需要 Node.js 20.19 或更高版本。
+
+此外，Markdown 链接、图片 `alt` / `title` 与 TeX `\href` 仅允许 `http`、`https`、`mailto`、`tel`、`ftp` 及相对 URL，并会自动转义。
 
 ## 🔌 编辑器集成
 
@@ -349,8 +351,8 @@ document.getElementById('content').innerHTML = safeHtml
 
 ## 📖 文档与资源
 
-- 🏠 **[产品主页](https://lab.mathcrowd.cn/products/mmarked)** - 官方产品页面
-- 📘 **[完整文档](https://lab.mathcrowd.cn/docs/mmarked)** - 完整语法指南
+- 🏠 **[产品主页](https://lab.mathcrowd.cn/zh/products/mmarked)** - 官方产品页面
+- 📘 **[完整文档](https://lab.mathcrowd.cn/zh/docs/mmarked)** - 完整语法指南
 - 🎮 **[在线演示](https://mathedu4all.github.io/mmarked/)** - 在浏览器中实时体验，内置快速参考
 
 ## 🏗️ 技术栈
@@ -359,12 +361,13 @@ document.getElementById('content').innerHTML = safeHtml
 - **[MathJax](https://www.mathjax.org/)** - 精美数学渲染
 - **[highlight.js](https://highlightjs.org/)** - 语法高亮
 
-## 🏢 关于橘子数学
+## 🏢 关于 MathCrowd Labs
 
-**橘子数学（Mathcrowd）** 致力于通过创新技术革新中国的数学教育。我们由经验丰富的开发者和数学教育工作者创立，正在构建工具和社区，让数学学习更易获取、更有吸引力。
+我们是 MathCrowd Labs，下一代 STEM 教育的研发引擎。我们诞生于创始人 “7年一线数学教学 + 10年全栈工程开发” 的独特融合基因，致力于填补教育理念与技术实现之间的鸿沟。我们秉持 **内容即代码 (Content as Code)** 的工程哲学，为规模化生产“顿悟时刻 (Aha Moments)”构建底层基础设施。
 
-- 🌐 **Mathcrowd Labs:** [lab.mathcrowd.cn](https://lab.mathcrowd.cn)
-- 💬 **加入 Discord：** [discord.gg/6VMUVA5Yq2](https://discord.gg/6VMUVA5Yq2)
+🌐 MathCrowd Labs: [lab.mathcrowd.cn](https://lab.mathcrowd.cn/zh)<br>
+💬 加入 Discord: [discord.gg/6VMUVA5Yq2](https://discord.gg/6VMUVA5Yq2)<br>
+💬 加入用户 QQ 群: [319701002](https://qm.qq.com/cgi-bin/qm/qr?k=zOlj3Tn_I1UcDKA5pZbggtDwDlPTisdz&jump_from=webapi&authKey=6EkZUoya1n9wd9+tVsRLJg2J7imdab2LFEiyfMcU4YOPtwzvLRABn3ADpskSGcnH)
 
 ## 📄 许可证
 
@@ -374,12 +377,12 @@ document.getElementById('content').innerHTML = safeHtml
 
 ## 💬 支持
 
-- 🐛 **错误报告：** [GitHub Issues](https://github.com/mathedu4all/mmarked/issues)
+- 🐛 **问题反馈与功能建议：** [GitHub Issues](https://github.com/mathedu4all/mmarked/issues)
 
 ---
 
 <div align="center">
 
-由 [橘子数学](https://mathcrowd.cn) 团队用 ❤️ 打造
+由 [MathCrowd Labs](https://lab.mathcrowd.cn/zh) 用 ❤️ 打造
 
 </div>

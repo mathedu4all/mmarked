@@ -47,13 +47,13 @@ declare const renderMarkdown: (text: string, options?: {
 };
 
 /**
- * 静态 mmarked 语法与引用完整性校验器（mathcrowd-marked-lib#27）。
+ * 静态 mmarked 语法与引用完整性校验器（mathcrowd-marked-lib#27, #28, #29）。
  *
  * 纯静态扫描、零副作用（不触发许可证用量统计或未授权告警），
  * 正确跳过标准代码块与行内代码片段，输出精确 1-based 行号。
  */
 type MmarkedLintSeverity = 'error' | 'warning';
-type MmarkedLintCode = 'UNCLOSED_FENCE' | 'UNCLOSED_MATH_BLOCK' | 'UNPARSED_THEOREM' | 'UNPARSED_SOLUTION' | 'UNPARSED_ALERT' | 'SWALLOWED_CODE_BLOCK' | 'INVALID_ALERT_TYPE' | 'THEOREM_MISSING_ID_SLOT' | 'BARE_ALERT_TEXT' | 'DANGLING_ARTIFACT' | 'BROKEN_CROSS_REF' | 'BROKEN_FOOTNOTE_REF' | 'MULTILINE_TOOLTIP';
+type MmarkedLintCode = 'UNCLOSED_FENCE' | 'UNCLOSED_MATH_BLOCK' | 'BLANK_LINE_IN_MATH_BLOCK' | 'UNPARSED_THEOREM' | 'UNPARSED_SOLUTION' | 'UNPARSED_ALERT' | 'ALERT_AS_THEOREM' | 'SWALLOWED_CODE_BLOCK' | 'INVALID_ALERT_TYPE' | 'THEOREM_MISSING_ID_SLOT' | 'BARE_ALERT_TEXT' | 'DANGLING_ARTIFACT' | 'BROKEN_CROSS_REF' | 'BROKEN_FOOTNOTE_REF' | 'MULTILINE_TOOLTIP' | 'DANGLING_CITATION' | 'MANUAL_THEOREM_NUMBER' | 'FULLWIDTH_ALERT_MARKER' | 'BARE_LATEX_ENV' | 'UNPARSED_BOLD';
 interface MmarkedLintDiagnostic {
     code: MmarkedLintCode;
     severity: MmarkedLintSeverity;

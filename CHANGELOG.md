@@ -1,3 +1,16 @@
+## [3.3.1](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.3.0...v3.3.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **lint:** sync mmarkedSkill, fix eslint/prettier and citation/math/alert edge cases ([#28](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/issues/28)) ([582701a](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/commits/582701a7741e18aad3735333ea85aa1802064748))
+* **markdown:** add empty-ref/alert-theorem/unparsed-bold lint rules and CJK bold flanking ([#29](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/issues/29)) ([edd6c5e](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/commits/edd6c5e9af519a908c43b82594104a6eaff1622f))
+
+
+### Features
+
+* **lint:** add proposition type and dangling-citation/manual-number/fullwidth-alert/bare-aligned rules ([#28](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/issues/28)) ([7db6107](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/commits/7db6107ff63ed33b6fda9923176a1809fd270160))
+
 # [3.3.0](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.2.5...v3.3.0) (2026-12-26)
 
 
