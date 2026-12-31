@@ -1,3 +1,10 @@
+## [3.3.3](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.3.2...v3.3.3) (2026-12-31)
+
+
+### Bug Fixes
+
+* **markdown:** parse block-level markdown inside alert fences ([b11ed08](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/commits/b11ed08606462055434d9d32d2aad60b471312a7))
+
 ## [3.3.2](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.3.1...v3.3.2) (2026-12-31)
 
 
