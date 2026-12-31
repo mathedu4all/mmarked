@@ -1,3 +1,10 @@
+## [3.3.2](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.3.1...v3.3.2) (2026-12-31)
+
+
+### Features
+
+* **markdown:** support :::problem{hashid} embed, lint, snapshot helper, and skill docs ([#30](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/issues/30)) ([2fc7f39](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/commits/2fc7f39ef070da45fafc3f5223ddadea0b51cc84))
+
 ## [3.3.1](https://cloud.mathcrowd.cn:2444/agile/frontend/mathcrowd-marked-lib/compare/v3.3.0...v3.3.1) (2026-12-29)
 
 

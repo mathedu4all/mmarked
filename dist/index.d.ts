@@ -26,6 +26,41 @@ declare const renderMarkdownCompact: (text: string) => {
 type ArtifactEmbedUrlBuilder = (token: string) => string;
 
 /**
+ * 题库题目按 hashid 嵌入语法（mathcrowd-marked-lib#30）
+ *
+ * 支持单行或闭合块级语法：
+ *   :::problem{rNX8L}
+ *   或
+ *   :::problem{rNX8L}
+ *   :::
+ *
+ * 原则：
+ * - 仅校验 hashid 并通过宿主配置的可信 URL 构造器输出带 data-problem-id 标记的
+ *   H5 iframe 与原题链接，不在库内请求题库或处理用户 token；
+ * - 导出静态快照时可通过 `problemMode: 'link'` 或 `replaceProblemEmbeds()` 替换为
+ *   静态内容或链接，避免依赖 iframe。
+ */
+
+type ProblemEmbedUrlBuilder = (hashid: string) => string | null;
+type ProblemSourceUrlBuilder = (hashid: string) => string;
+type ProblemEmbedMode = 'iframe' | 'link';
+interface ProblemEmbedRenderOptions {
+    embedUrlBuilder?: ProblemEmbedUrlBuilder;
+    sourceUrlBuilder?: ProblemSourceUrlBuilder;
+    mode?: ProblemEmbedMode;
+}
+declare function isValidProblemHashid(value: string): boolean;
+/**
+ * 提取 Markdown 中所有合法的 `:::problem{hashid}` ID（按出现顺序去重，自动跳过代码块）。
+ */
+declare function extractProblemIds(markdown: string): string[];
+/**
+ * 在已渲染（或经 sanitizeHtml 净化后）的 HTML 中，将题目嵌入 `<figure data-problem-id="...">`
+ * 替换为宿主提供的静态快照内容或链接，供离线导出快照使用。
+ */
+declare function replaceProblemEmbeds(html: string, replacer: (hashid: string, matchedHtml: string) => string): string;
+
+/**
  * Locale support for built-in type names (theorem, proof, etc.)
  */
 type Locale = 'zh' | 'en';
@@ -40,6 +75,9 @@ declare const renderMarkdown: (text: string, options?: {
     locale?: Locale;
     footnoteOffset?: number;
     embedUrlBuilder?: ArtifactEmbedUrlBuilder;
+    problemEmbedUrlBuilder?: ProblemEmbedUrlBuilder;
+    problemSourceUrlBuilder?: ProblemSourceUrlBuilder;
+    problemMode?: ProblemEmbedMode;
 }) => {
     parsed: string;
     lexed: Tokens.Generic[];
@@ -53,7 +91,7 @@ declare const renderMarkdown: (text: string, options?: {
  * 正确跳过标准代码块与行内代码片段，输出精确 1-based 行号。
  */
 type MmarkedLintSeverity = 'error' | 'warning';
-type MmarkedLintCode = 'UNCLOSED_FENCE' | 'UNCLOSED_MATH_BLOCK' | 'BLANK_LINE_IN_MATH_BLOCK' | 'UNPARSED_THEOREM' | 'UNPARSED_SOLUTION' | 'UNPARSED_ALERT' | 'ALERT_AS_THEOREM' | 'SWALLOWED_CODE_BLOCK' | 'INVALID_ALERT_TYPE' | 'THEOREM_MISSING_ID_SLOT' | 'BARE_ALERT_TEXT' | 'DANGLING_ARTIFACT' | 'BROKEN_CROSS_REF' | 'BROKEN_FOOTNOTE_REF' | 'MULTILINE_TOOLTIP' | 'DANGLING_CITATION' | 'MANUAL_THEOREM_NUMBER' | 'FULLWIDTH_ALERT_MARKER' | 'BARE_LATEX_ENV' | 'UNPARSED_BOLD';
+type MmarkedLintCode = 'UNCLOSED_FENCE' | 'UNCLOSED_MATH_BLOCK' | 'BLANK_LINE_IN_MATH_BLOCK' | 'UNPARSED_THEOREM' | 'UNPARSED_SOLUTION' | 'UNPARSED_ALERT' | 'ALERT_AS_THEOREM' | 'SWALLOWED_CODE_BLOCK' | 'INVALID_ALERT_TYPE' | 'THEOREM_MISSING_ID_SLOT' | 'BARE_ALERT_TEXT' | 'DANGLING_ARTIFACT' | 'DANGLING_PROBLEM' | 'BROKEN_CROSS_REF' | 'BROKEN_FOOTNOTE_REF' | 'MULTILINE_TOOLTIP' | 'DANGLING_CITATION' | 'MANUAL_THEOREM_NUMBER' | 'FULLWIDTH_ALERT_MARKER' | 'BARE_LATEX_ENV' | 'UNPARSED_BOLD';
 interface MmarkedLintDiagnostic {
     code: MmarkedLintCode;
     severity: MmarkedLintSeverity;
@@ -63,6 +101,8 @@ interface MmarkedLintDiagnostic {
 interface LintMmarkedOptions {
     /** 可选：已知合法的 :::artifact token 集合；提供时会校验 token 是否存在 */
     knownArtifactTokens?: Iterable<string>;
+    /** 可选：已知合法的 :::problem hashid 集合；提供时会校验 hashid 是否存在 */
+    knownProblemIds?: Iterable<string>;
     /** 可选：已渲染 HTML，补充检测渲染产物中残留的未解析围栏或被吞并代码块 */
     parsedHtml?: string;
     /** 可选：按规则 code 跳过指定检查 */
@@ -150,5 +190,5 @@ declare function validateLicense(): Promise<LicenseValidationResult>;
  */
 declare function isLicensed(): boolean;
 
-export { configureLicense, getLicenseConfig, isLicensed, lintMmarked, mmarkedSkill, renderMarkdown, renderMarkdownCompact, tex2svg, validateLicense };
-export type { ArtifactEmbedUrlBuilder, LicenseConfig, LicenseValidationResult, LintMmarkedOptions, Locale, MmarkedLintCode, MmarkedLintDiagnostic, MmarkedLintSeverity, MmarkedSkill, UsageStats };
+export { configureLicense, extractProblemIds, getLicenseConfig, isLicensed, isValidProblemHashid, lintMmarked, mmarkedSkill, renderMarkdown, renderMarkdownCompact, replaceProblemEmbeds, tex2svg, validateLicense };
+export type { ArtifactEmbedUrlBuilder, LicenseConfig, LicenseValidationResult, LintMmarkedOptions, Locale, MmarkedLintCode, MmarkedLintDiagnostic, MmarkedLintSeverity, MmarkedSkill, ProblemEmbedMode, ProblemEmbedRenderOptions, ProblemEmbedUrlBuilder, ProblemSourceUrlBuilder, UsageStats };
